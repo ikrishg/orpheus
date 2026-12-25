@@ -82,6 +82,14 @@ function sanitizePoem(page: PoemPageObjectResponse) {
   };
 }
 
+/** URL segment for a poem: `<title-with-dashes>:<notion page id>`. */
+export function getPoemSlug(poem: {
+  id: string;
+  properties: { Name: { title: string } };
+}) {
+  return `${encodeURIComponent(poem.properties.Name.title.replaceAll(' ', '-'))}:${poem.id}`;
+}
+
 export async function getPoems() {
   const data = (await collectPaginatedAPI(notion.dataSources.query, {
     data_source_id: env.NOTION_DATA_SOURCE_ID,

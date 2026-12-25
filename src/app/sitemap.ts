@@ -1,19 +1,29 @@
 import type { MetadataRoute } from 'next';
+import { getPoemSlug, getPoems } from '@/util/notion';
+
+const site = 'https://poems.krishg.com';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // const poems = await getPoems();
+  const home: MetadataRoute.Sitemap[number] = {
+    url: site,
+    changeFrequency: 'never',
+    priority: 1.0,
+  };
 
-  return [
-    {
-      url: 'https://poems.krishg.com',
-      changeFrequency: 'never',
-      priority: 1.0,
-    },
-    // ...poems.map((poem) => ({
-    //   url: `https://poems.krishg.com/${poem.slug}`,
-    //   lastModified: poem.frontmatter.date,
-    //   changeFrequency: "never" as const,
-    //   priority: 0.8,
-    // })),
-  ];
+  try {
+    const poems = await getPoems();
+
+    return [
+      home,
+      ...poems.map((poem) => ({
+        url: `${site}/${getPoemSlug(poem)}`,
+        lastModified: poem.properties.Written.start,
+        changeFrequency: 'never' as const,
+        priority: 0.8,
+      })),
+    ];
+  } catch {
+    // Notion unreachable (or no keys at build time): still serve the home page.
+    return [home];
+  }
 }

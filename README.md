@@ -2,16 +2,18 @@
 
 NextJs Poetry Showcase Website with Notion as CMS
 
+> **Status: archived project.** This was the source of `poems.krishg.com`, which does not currently answer. It is kept as a reference for a Next.js site that renders a Notion database. It needs your own Notion integration to run (see below), and is no longer developed. Krish's current site is [krishg.com](https://krishg.com).
+
 [![A screenshot of the Orpheus Website](https://github.com/ikrishg/orpheus/raw/main/.github/screenshot.png)](https://poems.krishg.com)
 
-## 👋 Introduction
+## Introduction
 
 What is the world but a collection of words? Everything we see, feel, and experience is an assumption, a belief, a word. I am a poet who believes in the power of words to shape our reality. Through my poetry, I explore the depths of human emotion, the beauty of nature, and the complexities of life.
 
 To let the world grasp my poems, I build Orpheus, the website where I showcase them. It is designed to be infrastructure-efficient, fast, and easy to use. I use Notion as my CMS, which allows me to write and manage my poems in a familiar environment. The website is built with Next.js, a powerful framework for building web applications.
 
 
-## 📦 Tech Stack
+## Tech stack
 
 - [Next.js](https://nextjs.org/) - React framework.
 - [Tailwind CSS](https://tailwindcss.com/) - CSS framework.
@@ -47,7 +49,7 @@ This website is hosted on Vercel. If you want to deploy it yourself, you can use
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fikrishg%2Forpheus&env=NOTION_API_KEY,NOTION_DATA_SOURCE_ID&envDescription=Values%20needed%20for%20Notion%20to%20work.&envLink=https%3A%2F%2Fgithub.com%2Fikrishg%2Forpheus%23environment-variables&project-name=orpheus&repository-name=orpheus&demo-title=Orpheus&demo-description=NextJs%20Poetry%20Showcase%20Website%20with%20Notion%20as%20CMS&demo-url=https%3A%2F%2Fpoems.krishg.com&demo-image=https%3A%2F%2Fgithub.com%2Fikrishg%2Forpheus%2Fraw%2Fmain%2F.github%2Fscreenshot.png)
 
-## ✌️ Deployment
+## Deployment
 
 ### Environment Variables
 
@@ -62,7 +64,7 @@ You can obtain the `NOTION_API_KEY` by creating an integration in Notion and sha
 
 ![Notion Data Source ID](https://github.com/user-attachments/assets/99238922-d8c0-46b6-b141-97f0bb3e929f)
 
-### Running Locally
+### Running locally
 
 1. Clone the repository:
 
@@ -89,6 +91,8 @@ You can obtain the `NOTION_API_KEY` by creating an integration in Notion and sha
    pnpm dev
    ```
 
-## 📜 License
+   Without valid Notion keys, `pnpm build` fails while fetching poems. `pnpm exec tsc --noEmit` and `pnpm exec biome check src` need no keys.
+
+## License
 
 This source code for this project is licensed under the [MIT License](LICENSE). Feel free to use, modify, and distribute it as per the terms of the license. However, the poems showcased on the website are my original work and are protected under copyright law. Please do not use or reproduce them without my permission.
